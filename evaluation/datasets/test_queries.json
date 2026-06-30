@@ -1,0 +1,27 @@
+[
+  {
+    "query_id": "q001",
+    "query": "What is the annual leave entitlement for full-time employees?",
+    "category": "hr_policy"
+  },
+  {
+    "query_id": "q002",
+    "query": "How does the performance review process work?",
+    "category": "hr_policy"
+  },
+  {
+    "query_id": "q003",
+    "query": "What are the eligibility criteria for the health insurance plan?",
+    "category": "benefits"
+  },
+  {
+    "query_id": "q004",
+    "query": "What is the procedure for submitting an expense report?",
+    "category": "finance"
+  },
+  {
+    "query_id": "q005",
+    "query": "How long is the probationary period for new hires?",
+    "category": "hr_policy"
+  }
+]

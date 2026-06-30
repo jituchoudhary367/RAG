@@ -1,0 +1,27 @@
+# deployment/helm/rag-stack/Chart.yaml
+apiVersion: v2
+name: rag-stack
+description: Production-scale RAG pipeline Helm chart
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - rag
+  - ai
+  - vector-search
+maintainers:
+  - name: platform-team
+    email: platform@example.com
+dependencies:
+  - name: qdrant
+    version: "0.9.1"
+    repository: "https://qdrant.github.io/qdrant-helm"
+    condition: qdrant.enabled
+  - name: kafka
+    version: "28.3.0"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: kafka.enabled
+  - name: redis
+    version: "19.0.2"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: redis.enabled

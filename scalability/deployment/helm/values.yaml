@@ -1,0 +1,107 @@
+# deployment/helm/rag-stack/values.yaml
+# Default values — override with -f values-prod.yaml
+
+# ── RAG API ───────────────────────────────────────────────────────────────────
+api:
+  enabled: true
+  replicaCount: 3
+  image:
+    repository: your-registry/rag-api
+    tag: "1.0.0"
+    pullPolicy: IfNotPresent
+  imagePullSecrets: []
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "2000m"
+      memory: "4Gi"
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 20
+    targetCPUUtilizationPercentage: 70
+  service:
+    type: LoadBalancer
+    port: 80
+    targetPort: 8000
+  env:
+    LOG_LEVEL: "info"
+    WORKERS: "4"
+  secrets:
+    qdrantApiKey: ""
+    opensearchPassword: ""
+    kafkaSaslPassword: ""
+    redisUrl: ""
+
+# ── Celery Workers ────────────────────────────────────────────────────────────
+worker:
+  enabled: true
+  replicaCount: 5
+  concurrency: 4
+  resources:
+    requests:
+      cpu: "1000m"
+      memory: "2Gi"
+    limits:
+      cpu: "4000m"
+      memory: "8Gi"
+  autoscaling:
+    enabled: true
+    minReplicas: 5
+    maxReplicas: 20
+    targetCPUUtilizationPercentage: 75
+
+# ── Qdrant ────────────────────────────────────────────────────────────────────
+qdrant:
+  enabled: true
+  replicaCount: 6
+  persistence:
+    size: "100Gi"
+    storageClass: "gp3"
+  resources:
+    requests:
+      cpu: "2000m"
+      memory: "8Gi"
+    limits:
+      cpu: "4000m"
+      memory: "16Gi"
+
+# ── Kafka ─────────────────────────────────────────────────────────────────────
+kafka:
+  enabled: true
+  replicaCount: 3
+  persistence:
+    size: "50Gi"
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "2Gi"
+    limits:
+      cpu: "2000m"
+      memory: "4Gi"
+
+# ── Redis (Celery broker) ─────────────────────────────────────────────────────
+redis:
+  enabled: true
+  auth:
+    enabled: true
+  master:
+    persistence:
+      size: "10Gi"
+  replica:
+    replicaCount: 2
+
+# ── Global ────────────────────────────────────────────────────────────────────
+global:
+  namespace: rag-prod
+  imageRegistry: ""
+  storageClass: "gp3"
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+networkPolicy:
+  enabled: true

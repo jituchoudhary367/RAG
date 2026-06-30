@@ -1,0 +1,52 @@
+[
+  {
+    "query_id": "q001",
+    "ground_truth_answer": "Full-time employees are entitled to 20 paid leave days per calendar year.",
+    "relevant_chunk_ids": ["chunk_001", "chunk_002"],
+    "relevant_doc_ids": ["doc_hr_policy_2024"],
+    "relevance_grades": {
+      "chunk_001": 2,
+      "chunk_002": 1,
+      "chunk_003": 0
+    }
+  },
+  {
+    "query_id": "q002",
+    "ground_truth_answer": "Performance reviews are conducted bi-annually in June and December.",
+    "relevant_chunk_ids": ["chunk_010"],
+    "relevant_doc_ids": ["doc_hr_policy_2024"],
+    "relevance_grades": {
+      "chunk_010": 2,
+      "chunk_011": 1
+    }
+  },
+  {
+    "query_id": "q003",
+    "ground_truth_answer": "Employees who have completed 90 days of employment are eligible for the health insurance plan.",
+    "relevant_chunk_ids": ["chunk_020", "chunk_021"],
+    "relevant_doc_ids": ["doc_benefits_2024"],
+    "relevance_grades": {
+      "chunk_020": 2,
+      "chunk_021": 2
+    }
+  },
+  {
+    "query_id": "q004",
+    "ground_truth_answer": "Expense reports must be submitted within 30 days of incurring the expense via the Finance Portal.",
+    "relevant_chunk_ids": ["chunk_030"],
+    "relevant_doc_ids": ["doc_finance_policy"],
+    "relevance_grades": {
+      "chunk_030": 2
+    }
+  },
+  {
+    "query_id": "q005",
+    "ground_truth_answer": "New hires undergo a 90-day probationary period during which performance is closely monitored.",
+    "relevant_chunk_ids": ["chunk_040", "chunk_041"],
+    "relevant_doc_ids": ["doc_hr_policy_2024"],
+    "relevance_grades": {
+      "chunk_040": 2,
+      "chunk_041": 1
+    }
+  }
+]

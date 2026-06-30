@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orion-rag"
+version = "1.0.0"
+description = "ORION RAG Studio — Enterprise-grade Retrieval-Augmented Generation Pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "ORION RAG Team" }]
+license = { text = "MIT" }
+keywords = ["rag", "llm", "retrieval", "embeddings", "vector-database"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["api", "core", "config", "database", "ingestion", "indexing",
+            "retrieval", "reranking", "confidence", "generation", "citations",
+            "caching", "memory", "evaluation", "observability", "scalability"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "ruff>=0.4",
+    "mypy>=1.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "N", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

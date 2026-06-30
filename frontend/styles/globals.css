@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-fg);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-fg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-ibm-plex-sans), sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg: #FFFFFF;
+    --fg: #17171C;
+    --surface: #F9FAFB;
+    --surface-elevated: #FFFFFF;
+    --border: #E5E7EB;
+    --muted: #75758A;
+    --primary: #1863DC;
+    --primary-fg: #FFFFFF;
+    --success: #008A2E;
+    --success-fg: #FFFFFF;
+    --warning: #B57B0E;
+    --warning-fg: #FFFFFF;
+    --destructive: #B30000;
+    --destructive-fg: #FFFFFF;
+    --accent: #F1F5FF;
+    --accent-fg: #1863DC;
+  }
+  
+  html.dark {
+    --bg: #0A0A0A;
+    --fg: #F5F5F5;
+    --surface: #111111;
+    --surface-elevated: #161616;
+    --border: #222222;
+    --muted: #8A8A8A;
+    --primary: #1863DC;
+    --primary-fg: #FFFFFF;
+    --success: #3FB950;
+    --success-fg: #0A0A0A;
+    --warning: #D29922;
+    --warning-fg: #0A0A0A;
+    --destructive: #F85149;
+    --destructive-fg: #0A0A0A;
+    --accent: #161616;
+    --accent-fg: #F5F5F5;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+  
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
